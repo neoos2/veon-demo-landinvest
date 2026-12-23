@@ -1,0 +1,13 @@
+---
+// Responsive client photo from public/img (built by scripts/optimize-images.mjs): <name>-<width>.webp.
+interface Props {
+  name: string; widths: number[]; w: number; h: number; alt: string; sizes: string;
+  eager?: boolean; high?: boolean; class?: string;
+}
+const { name, widths, w, h, alt, sizes, eager = false, high = false, class: cls } = Astro.props;
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const srcset = widths.map((x) => `${B}img/${name}-${x}.webp ${x}w`).join(", ");
+const src = `${B}img/${name}-${widths[widths.length - 1]}.webp`;
+---
+<img class={cls} src={src} srcset={srcset} sizes={sizes} width={w} height={h} alt={alt}
+  loading={eager ? "eager" : "lazy"} decoding="async" fetchpriority={high ? "high" : undefined} />

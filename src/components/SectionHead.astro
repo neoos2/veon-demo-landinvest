@@ -1,0 +1,11 @@
+---
+// Station head: boundary marker + H2 (+ optional lead). The observed [data-reveal] wrapper never hides; its .rv children do.
+interface Props { title: string; lead?: string; }
+const { title, lead } = Astro.props;
+---
+<div class="shead" data-reveal>
+  <span class="mark rv" aria-hidden="true"></span>
+  <h2 class="rv" style="--reveal-delay:80ms">{title}</h2>
+  {lead && <p class="shead__lead rv" style="--reveal-delay:160ms">{lead}</p>}
+  <slot />
+</div>

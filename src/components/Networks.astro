@@ -1,0 +1,54 @@
+---
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, SOON } from "../data/site";
+const lines = ["Електропостачання", "Водопостачання", "Водовідведення", "Газопостачання"];
+---
+<section id="networks" class="section net" data-rec="W-R17">
+  <div class="container">
+    <SectionHead title="Підключення до електро-, водо-, водовідведення та газопостачання" />
+    <div class="grid">
+      <figure class="scheme">
+        <ul class="scheme__lines">
+          {lines.map((l) => <li><span class="scheme__name">{l}</span><span class="scheme__wire" aria-hidden="true"></span></li>)}
+        </ul>
+        <div class="scheme__plot" aria-hidden="true"><span>ваша ділянка</span></div>
+        <figcaption class="visually-hidden">Схема: чотири мережі входять у межу ділянки</figcaption>
+      </figure>
+      <div class="net__text">
+        <h3>Що входить у роботу</h3>
+        <ol class="net__steps">
+          <li>Технічні умови</li>
+          <li>Проєкт</li>
+          <li>Монтаж і підключення</li>
+        </ol>
+        <p>Вартість розраховуємо індивідуально, за кошторисом.</p>
+        <div class="net__cta">
+          <a class="btn btn--ghost" href={contacts.phoneHref}><Icon name="phone" />Зателефонувати</a>
+          <FutureLink note={SOON}>Підключення мереж</FutureLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scheme { grid-column: 1 / span 7; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(96px, 22vw, 260px); align-items: stretch; }
+  .scheme__lines { display: grid; gap: clamp(1rem, 3vw, 2.5rem); padding-block: clamp(1rem, 3vw, 2.5rem); }
+  .scheme__lines li { display: grid; grid-template-columns: auto minmax(24px, 1fr); align-items: center; gap: var(--s-2); }
+  .scheme__name { font: 600 clamp(1rem, .8rem + 1vw, 1.5625rem)/1.1 var(--font-display); }
+  .scheme__wire { height: 2px; background: var(--color-text); position: relative; }
+  .scheme__wire::after { content: ""; position: absolute; right: -1px; top: -4px; width: 10px; height: 10px; background: var(--color-text); border-radius: 50%; }
+  .scheme__plot { position: relative; background: var(--color-surface); border: 6px solid var(--color-accent); outline: var(--border) solid var(--color-text); box-shadow: inset 0 0 0 var(--border) var(--color-text); min-height: 180px; display: grid; place-items: end start; padding: var(--s-2); }
+  .scheme__plot span { font-size: var(--fs-14); font-weight: 500; }
+  .net__text { grid-column: 9 / span 4; display: grid; gap: var(--s-3); align-content: center; }
+  .net__steps { counter-reset: s; display: grid; gap: var(--s-1); }
+  .net__steps li { counter-increment: s; display: grid; grid-template-columns: 2rem minmax(0, 1fr); font-size: var(--fs-20); font-family: var(--font-display); font-weight: 600; }
+  .net__steps li::before { content: counter(s); color: var(--color-muted); font-weight: 400; }
+  .net__cta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
+  @media (max-width: 1023px) {
+    .scheme { grid-column: 1 / -1; }
+    .net__text { grid-column: 1 / -1; }
+  }
+</style>

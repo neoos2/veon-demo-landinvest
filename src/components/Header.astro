@@ -1,0 +1,94 @@
+---
+import Icon from "./Icon.astro";
+import { contacts, nav } from "../data/site";
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<header class="hdr" data-header data-rec="W-R05">
+  <div class="container hdr__in">
+    <a class="hdr__logo" href="#top" aria-label="PRO Land Invest, на початок сторінки">
+      <img src={`${B}img/logo-ink.webp`} width="105" height="72" alt="PRO Land Invest" />
+    </a>
+    <nav class="hdr__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((n) => <li><a href={`#${n.id}`}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hdr__act">
+      <a class="hdr__phone" href={contacts.phoneHref}>{contacts.phoneText}</a>
+      <a class="btn btn--primary hdr__tg" href={contacts.telegram} rel="noopener" target="_blank"><Icon name="send" />Написати в Telegram</a>
+      <a class="hdr__icon hdr__call" href={contacts.phoneHref} aria-label="Зателефонувати"><Icon name="phone" size={22} /></a>
+      <button class="hdr__icon hdr__burger" type="button" aria-label="Меню" aria-haspopup="dialog" aria-controls="menu" data-menu-open><Icon name="menu" size={24} /></button>
+    </div>
+  </div>
+  <div class="route-bar" aria-hidden="true">
+    <span class="route-bar__fill" data-route-fill></span>
+    <span class="route-bar__dot" style="--x:25%"></span>
+    <span class="route-bar__dot" style="--x:50%"></span>
+    <span class="route-bar__dot" style="--x:75%"></span>
+    <span class="route-bar__dot" style="--x:100%"></span>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Меню">
+  <div class="menu__top">
+    <img src={`${B}img/logo-ink.webp`} width="105" height="72" alt="" />
+    <button class="hdr__icon" type="button" aria-label="Закрити меню" data-menu-close><Icon name="close" size={24} /></button>
+  </div>
+  <nav aria-label="Розділи сторінки">
+    <ul class="menu__list">
+      {nav.map((n) => <li><a href={`#${n.id}`} data-menu-link>{n.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="menu__ch">
+    <a class="btn btn--primary" href={contacts.phoneHref}><Icon name="phone" />Зателефонувати</a>
+    <a class="btn btn--ghost" href={contacts.telegram} rel="noopener" target="_blank"><Icon name="send" />Написати в Telegram</a>
+  </div>
+</dialog>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid var(--color-line); }
+  .hdr__in { height: var(--header-h); display: flex; align-items: center; gap: var(--s-3); }
+  .hdr__logo { display: block; flex: none; }
+  .hdr__logo { padding-block: 4px; }
+  /* Original mark (105x72) shown larger; a hairline shadow in ink thickens the thin strokes without redrawing the mark. */
+  .hdr__logo img { height: 56px; width: auto; filter: drop-shadow(0 0 .45px var(--color-text)); }
+  .hdr__nav { display: none; margin-inline: auto; }
+  .hdr__nav ul { display: flex; gap: clamp(.75rem, 1.4vw, 1.5rem); }
+  .hdr__nav a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--fs-16); text-decoration: none; background: linear-gradient(var(--color-text), var(--color-text)) no-repeat 0 78% / 0 1.5px; transition: background-size var(--dur-fast) var(--ease-out); }
+  .hdr__nav a:hover { background-size: 100% 1.5px; }
+  .hdr__act { display: flex; align-items: center; gap: var(--s-2); margin-left: auto; }
+  .hdr__phone { display: none; font-family: var(--font-display); font-weight: 600; text-decoration: none; white-space: nowrap; min-height: var(--tap); align-items: center; }
+  .hdr__phone:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .hdr__tg { display: none; min-height: 44px; white-space: nowrap; }
+  .hdr__icon { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); border: var(--border) solid var(--color-text); border-radius: var(--radius); background: transparent; color: var(--color-text); cursor: pointer; padding: 0; transition: background-color var(--dur-fast) var(--ease-out); }
+  .hdr__icon:hover { background: var(--color-surface); }
+  .hdr__call { background: var(--color-accent); }
+  .hdr__call:hover { background: var(--color-accent-hover); }
+
+  .hdr__burger { display: none; }
+  :global(.js) .hdr__burger { display: inline-grid; }
+  @media (min-width: 1024px) { .hdr__logo img { height: 64px; } }
+  @media (min-width: 768px) {
+    .hdr__phone { display: inline-flex; }
+    .hdr__tg { display: inline-flex; }
+    .hdr__call { display: none; }
+  }
+  @media (min-width: 1240px) {
+    .hdr__nav { display: block; }
+    .hdr__nav + .hdr__act { margin-left: 0; }
+    :global(.js) .hdr__burger { display: none; }
+  }
+
+  /* Route progress: the boundary fills up to the current station. */
+  .route-bar { position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: var(--color-line); }
+  .route-bar__fill { position: absolute; inset: 0; background: var(--color-accent); box-shadow: 0 1px 0 var(--color-text); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform 300ms var(--ease-out); }
+  .route-bar__dot { position: absolute; top: 50%; left: var(--x); width: 9px; height: 9px; transform: translate(-100%, -50%); background: var(--color-bg); border: var(--border) solid var(--color-text); border-radius: 1px; }
+
+  .menu { margin: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; padding: 0 var(--space) var(--s-4); border: 0; background: var(--color-bg); color: var(--color-text); }
+  .menu::backdrop { background: var(--color-shade); }
+  .menu__top { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; }
+  .menu__top img { height: 56px; width: auto; filter: drop-shadow(0 0 .45px var(--color-text)); }
+  .menu__list { margin-top: var(--s-3); border-top: 1px solid var(--color-line); }
+  .menu__list a { display: flex; align-items: center; min-height: 56px; font: 600 var(--fs-25)/1.1 var(--font-display); text-decoration: none; border-bottom: 1px solid var(--color-line); }
+  .menu__ch { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
+</style>

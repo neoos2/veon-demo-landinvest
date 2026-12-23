@@ -1,0 +1,52 @@
+---
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, investIncludes, SOON } from "../data/site";
+---
+<section id="invest" class="section inv" data-rec="W-R17">
+  <div class="container">
+    <SectionHead title="Комерційний об'єкт в одній ціні — від 550 $/м²" />
+    <div class="grid">
+      <div class="inv__offer">
+        <p class="inv__big num" aria-hidden="true">від 550 $/м²</p>
+        <p class="inv__lead">Готові комерційні об'єкти разом із ділянкою: під склад, виробництво, ТРЦ чи автосервіс.</p>
+        <div class="inv__case">
+          <h3>Виробничо-складський комплекс у Холодновідці</h3>
+          <p class="num inv__case-price">825 $/м²</p>
+        </div>
+        <div class="inv__cta">
+          <a class="btn btn--primary" href={contacts.telegram} rel="noopener" target="_blank"><Icon name="send" />Написати в Telegram</a>
+          <a class="btn btn--ghost" href={`mailto:${contacts.email}`}><Icon name="mail" />Написати на e-mail</a>
+          <FutureLink note={SOON}>Інвесторам</FutureLink>
+        </div>
+      </div>
+      <div class="inv__incl">
+        <h3>У ціну входить</h3>
+        <ol class="chain">
+          {investIncludes.map((x) => <li><span class="mark" aria-hidden="true"></span>{x}</li>)}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .inv { background: var(--color-surface); }
+  .inv__offer { grid-column: 1 / span 7; display: grid; gap: var(--s-3); align-content: start; justify-items: start; }
+  .inv__big { font-size: var(--fs-big); font-weight: 700; line-height: .95; letter-spacing: -0.02em; max-width: none; }
+  .inv__lead { font-size: var(--fs-20); }
+  .inv__case { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-3); padding-top: var(--s-2); border-top: 1px solid var(--color-line); width: 100%; }
+  .inv__case h3 { font: 500 var(--fs-16)/1.4 var(--font-body); }
+  .inv__case-price { font-size: var(--fs-25); }
+  .inv__cta { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+  .inv__incl { grid-column: 9 / span 4; }
+  .inv__incl h3 { margin-bottom: var(--s-3); }
+  /* The six items sit on the yellow boundary, like stations. */
+  .chain { position: relative; display: grid; gap: var(--s-3); }
+  .chain::before { content: ""; position: absolute; left: 5.5px; top: 9px; bottom: 9px; width: 4px; background: var(--color-accent); border-inline: var(--border) solid var(--color-text); }
+  .chain li { position: relative; display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: var(--s-2); align-items: center; font: 600 var(--fs-20)/1.2 var(--font-display); }
+  @media (max-width: 1023px) {
+    .inv__offer, .inv__incl { grid-column: 1 / -1; }
+  }
+</style>

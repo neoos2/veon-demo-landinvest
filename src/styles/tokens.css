@@ -1,0 +1,70 @@
+/* Hallmark · shape: route of stations (hero route → registry → price list → scheme → portfolio → offer → people → channels) · genre: editorial · theme: custom · job: buy+hire · idea: "Жовта межа ділянки веде від землі до готового будинку" · vibe: "точний план, жовта межа, реальні об'єкти, ціни"
+ * paper: #E9ECE4 · accent: #FBC610 · display: Geologica · body: Golos Text · hero: H1 на всю ширину над маршрутом із чотирьох станцій, з'єднаних жовтою межею · nav: light fixed bar, 7 anchors, phone + Telegram, route progress line · footer: ink band, channels, socials, future pages · surface: absolute · imagery: client photos · signature: жовта межа маршруту, що заповнюється в шапці до поточної станції
+ * axes: light/geometric-sans/chromatic-yellow · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, client photos are small (538–880 px), so they sit in modest frames and the cadastral contour carries the hero instead of a big photo */
+/* Hallmark · waive 7b · pure #fff --color-surface #FFFFFF · the approved concept (design/concept.md, palette «Поверхня») fixes pure white for the object sheets (Zubra, North Yard rows) and the price list; priority 2 over Hallmark */
+/* Hallmark · waive 44c · hero route sits under the headline · the approved concept puts H1 full width over the four-station route (signature); headline, sentence and «Зателефонувати» stay in the first screen */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md). */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour */
+  --color-bg: #E9ECE4;          /* paper: cadastral plan base */
+  --color-surface: #FFFFFF;     /* sheets, price list */
+  --color-text: #16211B;        /* ink: text, boundary edge, footer */
+  --color-muted: #4F5A52;       /* captions on paper (6.0:1) */
+  --color-accent: #FBC610;      /* the yellow boundary, primary button */
+  --color-accent-hover: #E3B100;
+  --color-accent-ink: var(--color-text); /* text on the yellow: 10.4:1 */
+  --color-band: #1C2A21;        /* dark orthophoto band (plots) */
+  --color-muted-dark: #A9B4AA;  /* captions on the dark band (7.0:1) */
+  --color-on-band: #E9ECE4;     /* text on the dark band (12.5:1) */
+  --color-line: rgb(22 33 27 / 16%);
+  --color-line-dark: rgb(233 236 228 / 18%);
+  --color-shade: rgb(22 33 27 / 55%);
+
+  /* type */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+  --fs-25: 1.5625rem;
+  --fs-31: 1.9375rem;
+  --fs-39: 2.4375rem;
+  --fs-h2: clamp(1.75rem, 1rem + 2.5vw, 3.05rem);
+  --fs-h1: clamp(2.5rem, 1.4rem + 4.2vw, 4.5rem);
+  --fs-big: clamp(3.5rem, 2rem + 7vw, 7.5rem);
+  --lh-text: 1.55;
+  --lh-head: 1.08;
+  --measure: 68ch;
+
+  /* space, 8 px rhythm */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4rem;
+  --s-7: 6rem;
+  --section-y: clamp(4rem, 2.6rem + 5vw, 8rem);
+  --gutter: 1.5rem;
+  --space: clamp(1.25rem, 0.5rem + 2.4vw, 2.5rem);
+  --container: 1280px;
+
+  /* shape */
+  --radius: 2px;
+  --border: 1.5px;
+  --line-route: 4px;
+  --tap: 44px;
+  --btn-h: 48px;
+  --header-h: 64px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 200ms;
+  --dur-route: 900ms;
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 80px; }
+}

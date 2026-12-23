@@ -1,0 +1,58 @@
+---
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, services, SOON } from "../data/site";
+---
+<section id="documents" class="section docs" data-rec="W-R09">
+  <div class="container">
+    <SectionHead title="Документи на землю: ціни від 4 000 грн" />
+    <div class="grid">
+      <div class="docs__intro">
+        <p>Кадастровий номер, приватизація, зміна цільового призначення, розподіл чи об'єднання ділянок. Ціни «від» — як у нашому прайсі; де ціни немає, рахуємо під вашу ситуацію.</p>
+        <div class="docs__legal">
+          <h3>Юридичний супровід</h3>
+          <p class="muted">Окремий напрям компанії поруч із документами на землю; вартість обговорюємо телефоном.</p>
+          <FutureLink note={SOON}>Детальніше про юридичний супровід</FutureLink>
+        </div>
+        <div class="docs__cta">
+          <a class="btn btn--ghost" href={contacts.phoneHref}><Icon name="phone" />Зателефонувати</a>
+          <FutureLink note={SOON}>Усі землевпорядні послуги</FutureLink>
+        </div>
+      </div>
+      <ul class="price" aria-label="Ціни на землевпорядні послуги">
+        {services.map((s) => (
+          <li class="price__row">
+            <h3 class="price__name">{s.name}</h3>
+            <p class={s.price.startsWith("від") ? "price__val num" : "price__val price__val--soft"}>{s.price}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .docs__intro { grid-column: 1 / span 4; display: grid; gap: var(--s-4); align-content: start; }
+  .docs__legal { display: grid; gap: var(--s-1); padding-top: var(--s-3); border-top: var(--border) solid var(--color-text); }
+  .docs__legal :global(.future-link) { justify-self: start; }
+  .docs__cta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; }
+  .price { grid-column: 6 / span 7; background: var(--color-surface); border-radius: var(--radius); padding: var(--s-1) var(--s-3); }
+  .price__row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2); align-items: baseline; padding-block: var(--s-2); border-bottom: 1px solid var(--color-line); }
+  .price__row:last-child { border-bottom: 0; }
+  .price__row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--color-accent); box-shadow: 0 1px 0 var(--color-text); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--dur-fast) var(--ease-out); }
+  .price__row:hover::after { transform: scaleX(1); }
+  .price__name { font: 400 var(--fs-16)/1.4 var(--font-body); }
+  .price__val { font-size: var(--fs-20); white-space: nowrap; text-align: right; }
+  .price__val--soft { font-size: var(--fs-14); color: var(--color-muted); }
+  @media (max-width: 1023px) {
+    .docs__intro, .price { grid-column: 1 / -1; }
+    .docs__intro { order: 2; }
+  }
+  @media (max-width: 479px) {
+    .price { padding-inline: var(--s-2); }
+    .price__row { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+    .price__val { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { .price__row::after { transition: none; } }
+</style>

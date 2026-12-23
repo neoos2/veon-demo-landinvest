@@ -1,0 +1,128 @@
+---
+import Icon from "./Icon.astro";
+import Img from "./Img.astro";
+import { contacts } from "../data/site";
+interface Props { h1: string; }
+const { h1 } = Astro.props;
+---
+<section id="hero" class="hero" data-rec="GA-R002, MA-R003, SE-R001, SM-R011, W-R01, W-R02, W-R16, W-R20">
+  <div class="container">
+    <div class="hero__top">
+      <h1>{h1}</h1>
+      <div class="hero__aside">
+        <p class="hero__sub">Землевпорядна та будівельна компанія у Львові та області: продаємо ділянки й будинки, оформлюємо документи на землю, підключаємо мережі, проєктуємо й будуємо.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary hero__call" href={contacts.phoneHref}><Icon name="phone" />Зателефонувати</a>
+          <a class="link hero__pick" href="#plots">Підібрати ділянку</a>
+        </div>
+      </div>
+    </div>
+
+    <ol class="route" aria-label="Маршрут об'єкта: від ділянки до будинку">
+      <li class="st">
+        <a class="st__link" href="#plots">
+          <span class="mark st__mark" aria-hidden="true"></span>
+          <span class="st__name">Ділянка</span>
+          <span class="st__plate">
+            <Img name="plot-bryukhovychi" widths={[160, 360, 700]} w={700} h={470} sizes="(min-width: 768px) 25vw, 64px" eager
+              alt="Кадастровий знімок: ділянка 7,5 сот у Брюховичах обведена жовтим контуром" />
+          </span>
+          <span class="st__cap">7,5 сот, Брюховичі</span>
+          <span class="st__val num">91 999 $</span>
+        </a>
+      </li>
+      <li class="st">
+        <a class="st__link" href="#documents">
+          <span class="mark st__mark" aria-hidden="true"></span>
+          <span class="st__name">Документи</span>
+          <span class="st__plate st__plate--type" aria-hidden="true"><span class="glyph">№</span></span>
+          <span class="st__cap">Кадастровий номер</span>
+          <span class="st__val num">від 5 000 грн</span>
+        </a>
+      </li>
+      <li class="st">
+        <a class="st__link" href="#networks">
+          <span class="mark st__mark" aria-hidden="true"></span>
+          <span class="st__name">Мережі</span>
+          <span class="st__plate st__plate--net" aria-hidden="true"><span></span><span></span><span></span><span></span><i></i></span>
+          <span class="st__cap">Електро, вода, водовідведення, газ</span>
+          <span class="st__val st__val--text">Технічні умови, проєкт, монтаж</span>
+        </a>
+      </li>
+      <li class="st">
+        <a class="st__link" href="#build">
+          <span class="mark st__mark" aria-hidden="true"></span>
+          <span class="st__name">Будинок</span>
+          <span class="st__plate">
+            <Img name="house-northyard" widths={[160, 360, 600]} w={880} h={660} sizes="(min-width: 768px) 25vw, 64px" eager
+              alt="Котеджі North Yard у Зубрі на етапі будівництва" />
+          </span>
+          <span class="st__cap">North Yard, 159 м²</span>
+          <span class="st__val num">179 998 $</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: calc(var(--header-h) + var(--s-4)) var(--s-6); }
+  h1 { font-size: var(--fs-h1); max-width: 17ch; text-wrap: balance; }
+  .hero__top { display: grid; gap: var(--s-3); }
+  .hero__sub { font-size: var(--fs-16); color: var(--color-muted); }
+  .hero__cta { display: grid; gap: var(--s-1); margin-top: var(--s-3); justify-items: stretch; }
+  .hero__call { width: 100%; }
+  .hero__pick { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); font-weight: 500; }
+
+  /* Route: the yellow boundary with an ink edge, drawn once on load. */
+  .route { position: relative; display: grid; gap: var(--s-2); margin-top: var(--s-5); }
+  .route::before { content: "";  position: absolute; left: 5.5px; top: 9px; bottom: 0; width: 4px; background: var(--color-accent); border-inline: var(--border) solid var(--color-text); box-sizing: content-box; animation: draw-v 600ms var(--ease-out) both; }
+  .st { position: relative; }
+  /* phone: the vertical boundary stops at the last station */
+  .st:last-child::after { content: ""; position: absolute; left: 0; width: 20px; top: 20px; bottom: 0; background: var(--color-bg); }
+  .st__link { display: grid; grid-template-columns: 18px 64px minmax(0, 1fr); grid-template-areas: "mark plate name" "mark plate cap" "mark plate val"; column-gap: var(--s-2); align-items: center; text-decoration: none; padding-block: 2px; }
+  .st__mark { grid-area: mark; align-self: start; margin-top: 2px; position: relative; z-index: 1; }
+  .st__name { grid-area: name; font-size: var(--fs-14); color: var(--color-muted); }
+  .st__plate { grid-area: plate; width: 64px; height: 64px; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); }
+  .st__plate :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .st__cap { grid-area: cap; font-weight: 500; line-height: 1.3; }
+  .st__val { grid-area: val; font-size: var(--fs-20); line-height: 1.2; }
+  .st__val--text { font-size: var(--fs-14); color: var(--color-muted); }
+  .st__link:hover .st__plate { border-color: var(--color-text); }
+  .st__link:hover .st__cap { text-decoration: underline; text-underline-offset: .2em; }
+
+  .st__plate--type { display: grid; place-items: center; }
+  .glyph { font: 700 2rem/1 var(--font-display); }
+  .st__plate--net { position: relative; display: grid; align-content: center; gap: 18%; padding-left: 12%; }
+  .st__plate--net span { display: block; height: 2px; width: 55%; background: var(--color-text); }
+  .st__plate--net i { position: absolute; right: 12%; top: 18%; bottom: 18%; width: 28%; background: var(--color-accent); border: var(--border) solid var(--color-text); }
+
+  @keyframes draw-v { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes draw-h { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+  @media (min-width: 768px) {
+    .hero { padding-bottom: var(--s-6); }
+    .hero__top { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gutter); align-items: end; }
+    .hero__cta { justify-items: start; }
+    .hero__call { width: auto; }
+    .hero__pick { justify-content: flex-start; }
+    .route { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-5); }
+    .route::before { left: 0; right: 0; top: 5.5px; bottom: auto; width: auto; height: 4px; border-inline: 0; border-block: var(--border) solid var(--color-text); animation: draw-h var(--dur-route) var(--ease-out) 150ms both; }
+    .st__link { grid-template-columns: minmax(0, 1fr); grid-template-areas: "mark" "name" "plate" "cap" "val"; row-gap: var(--s-1); padding: 0; }
+    .st__mark { margin: 0; }
+    .st:last-child::after { display: none; }
+    .st__name { font-size: var(--fs-16); color: var(--color-text); font-weight: 500; margin-top: var(--s-1); }
+    .st__plate { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+    .glyph { font-size: clamp(3rem, 6vw, 5rem); }
+    .st__plate--net { gap: 14%; }
+    .st__val { font-size: var(--fs-25); }
+    .st__val--text { font-size: var(--fs-16); }
+  }
+  @media (min-width: 1024px) {
+    .hero { padding-top: calc(var(--header-h) + var(--s-5)); }
+    .hero__sub { font-size: var(--fs-20); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .route::before { animation: none; }
+  }
+</style>

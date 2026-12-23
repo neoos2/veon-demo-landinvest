@@ -1,0 +1,123 @@
+---
+import SectionHead from "./SectionHead.astro";
+import FutureLink from "./FutureLink.astro";
+import Img from "./Img.astro";
+import Icon from "./Icon.astro";
+import { contacts, items, SOON } from "../data/site";
+const tabs = [
+  { kind: "plots", label: "Ділянки" },
+  { kind: "houses", label: "Будинки" },
+  { kind: "commercial", label: "Комерційні" },
+];
+---
+<section id="plots" class="section plots on-dark" data-rec="W-R11">
+  <div class="container">
+    <SectionHead title="Ділянки й будинки з цінами та цільовим призначенням" lead="Ділянки — від 700 до 12 500 $ за сотку. Ціна, площа й призначення видно одразу, документи оформлює наша команда." />
+
+    <div class="grid plots__body">
+      <article class="sheet" aria-labelledby="sheet-title">
+        <figure class="sheet__img">
+          <Img name="plot-zubra" widths={[360, 700]} w={700} h={470} sizes="(min-width: 1024px) 640px, 100vw"
+            alt="Кадастровий знімок: ділянка 1 га в Зубрі обведена жовтим контуром, сторони 104,4 і 96,95 метра" />
+        </figure>
+        <div class="sheet__info">
+          <h3 id="sheet-title">Ділянка комерційного призначення в Зубрі</h3>
+          <dl class="sheet__dl">
+            <div><dt>Площа</dt><dd class="num">1 га, 100 сот</dd></div>
+            <div><dt>Призначення</dt><dd>комерційне</dd></div>
+            <div><dt>Населений пункт</dt><dd>с. Зубра</dd></div>
+            <div class="sheet__price"><dt>Ціна</dt><dd class="num">12 500 $/сот</dd></div>
+          </dl>
+          <a class="btn btn--primary" href={contacts.telegram} rel="noopener" target="_blank"><Icon name="send" />Запитати про цей об'єкт</a>
+        </div>
+      </article>
+
+      <div class="reg">
+        <div class="reg__tabs" role="group" aria-label="Тип об'єкта" data-tabs>
+          {tabs.map((t, i) => <button type="button" class="reg__tab" data-kind={t.kind} aria-pressed={i === 0 ? "true" : "false"}>{t.label}</button>)}
+        </div>
+        <ul class="reg__list" data-reg>
+          {items.map((it) => (
+            <li class="row" data-kind={it.kind}>
+              <div class="row__thumb">
+                {it.img
+                  ? <Img name={it.img} widths={[160, 360]} w={360} h={242} sizes="112px" alt={it.alt ?? ""} />
+                  : <span class="row__ph">зображення клієнта</span>}
+              </div>
+              <div class="row__main">
+                <h3 class="row__title">{it.title}</h3>
+                <p class="row__meta"><span>{it.place}</span>{it.area && <span>{it.area}</span>}</p>
+                <p class="row__purpose">{it.kind === "plots" ? "Призначення" : "Тип"}: {it.purpose}</p>
+              </div>
+              <p class="row__price num">{it.price}</p>
+              <a class="row__ask" href={contacts.telegram} rel="noopener" target="_blank">Запитати про цей об'єкт<span class="visually-hidden">: {it.title}, {it.place}</span></a>
+            </li>
+          ))}
+        </ul>
+        <p class="reg__more">
+          <FutureLink note={SOON}>Весь каталог об'єктів</FutureLink>
+          <a class="link" href="#invest">Готові комерційні об'єкти від 550 $/м²</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .plots { background: var(--color-band); color: var(--color-on-band); }
+  .plots__body { align-items: start; row-gap: var(--s-5); }
+  .sheet { grid-column: 1 / span 7; background: var(--color-surface); color: var(--color-text); border-radius: var(--radius); border: var(--border) solid var(--color-accent); }
+  .sheet__img { margin: 0; }
+  .sheet__img :global(img) { width: 100%; height: auto; }
+  .sheet__info { padding: var(--s-3); display: grid; gap: var(--s-3); }
+  .sheet h3 { font-size: var(--fs-25); }
+  .sheet__dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-3); }
+  .sheet__dl dt { font-size: var(--fs-14); color: var(--color-muted); }
+  .sheet__dl dd { margin: 0; font-weight: 500; }
+  .sheet__price dd { font-size: var(--fs-31); line-height: 1.1; font-weight: 700; }
+  .sheet .btn { justify-self: start; }
+  .sheet :focus-visible { outline-color: var(--color-text); }
+
+  .reg { grid-column: 8 / span 5; }
+  .reg__tabs { display: none; gap: 0; border: var(--border) solid var(--color-muted-dark); border-radius: var(--radius); margin-bottom: var(--s-3); }
+  :global(.js) .reg__tabs { display: flex; }
+  .reg__tab { flex: 1; min-height: var(--tap); padding: 0 .75rem; font: 500 var(--fs-16)/1 var(--font-body); color: var(--color-on-band); background: transparent; border: 0; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+  .reg__tab + .reg__tab { border-left: 1px solid var(--color-line-dark); }
+  .reg__tab:hover { background: var(--color-line-dark); }
+  .reg__tab[aria-pressed="true"] { background: var(--color-accent); color: var(--color-text); }
+  .reg__list { border-top: 1px solid var(--color-line-dark); transition: opacity 250ms var(--ease-out); }
+  @media (min-width: 1024px) { :global(.js) .reg__list { min-height: var(--reg-h, auto); } }
+  .reg__list.is-fading { opacity: 0; }
+
+  /* Registry row; hover draws a yellow edge along the row. */
+  .row { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; grid-template-areas: "thumb main price" "thumb ask ask"; gap: var(--s-1) var(--s-2); padding-block: var(--s-3); border-bottom: 1px solid var(--color-line-dark); }
+  .row[hidden] { display: none; }
+  .row::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--color-accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--dur-fast) var(--ease-out); }
+  .row:hover::after, .row:focus-within::after { transform: scaleX(1); }
+  .row__thumb { grid-area: thumb; width: 112px; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: var(--color-line-dark); align-self: start; }
+  .row__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .row__ph { display: grid; place-items: center; height: 100%; padding: .25rem; font-size: 0.75rem; line-height: 1.2; text-align: center; color: var(--color-on-band); }
+  .row__main { grid-area: main; min-width: 0; }
+  .row__title { font-size: var(--fs-16); font-weight: 600; }
+  .row__meta { display: flex; flex-wrap: wrap; column-gap: var(--s-2); color: var(--color-on-band); font-size: var(--fs-14); margin-top: .25rem; }
+  .row__purpose { color: var(--color-muted-dark); font-size: var(--fs-14); }
+  .row__price { grid-area: price; font-size: var(--fs-20); white-space: nowrap; text-align: right; }
+  .row__ask { grid-area: ask; justify-self: start; display: inline-flex; align-items: center; min-height: var(--tap); color: var(--color-on-band); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
+  .row__ask:hover { color: var(--color-accent); }
+  .reg__more { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: center; margin-top: var(--s-3); max-width: none; }
+  .reg__more .link { min-height: var(--tap); display: inline-flex; align-items: center; }
+
+  @media (max-width: 1023px) {
+    .sheet, .reg { grid-column: 1 / -1; }
+  }
+  @media (max-width: 479px) {
+    .row { grid-template-columns: 88px minmax(0, 1fr); grid-template-areas: "thumb main" "thumb price" "ask ask"; }
+    .row__thumb { width: 88px; }
+    .row__price { text-align: left; }
+    .sheet__info { padding: var(--s-2); }
+    .sheet__dl { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row::after { transition: none; }
+  }
+</style>

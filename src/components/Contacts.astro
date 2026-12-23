@@ -1,0 +1,80 @@
+---
+import SectionHead from "./SectionHead.astro";
+import Icon from "./Icon.astro";
+import { contacts, socials, steps } from "../data/site";
+const channels = [
+  { label: "Зателефонувати", value: contacts.phoneText, href: contacts.phoneHref, icon: "phone", primary: true },
+  { label: "Telegram", value: "Написати в Telegram", href: contacts.telegram, icon: "send", ext: true },
+  { label: "Написати у Viber", value: `Viber: ${contacts.phoneText}`, href: contacts.viber, icon: "chat" },
+  { label: "WhatsApp", value: "Написати у WhatsApp", href: contacts.whatsapp, icon: "chat", ext: true },
+  { label: "Написати на e-mail", value: contacts.email, href: `mailto:${contacts.email}`, icon: "mail" },
+] as const;
+---
+<section id="contacts" class="section cont">
+  <div class="container">
+    <SectionHead title="Напишіть, яку ділянку чи послугу шукаєте" />
+    <ul class="ch">
+      {channels.map((c) => (
+        <li>
+          <a class:list={["ch__item", { "ch__item--primary": "primary" in c }]} href={c.href} rel={"ext" in c ? "noopener" : undefined} target={"ext" in c ? "_blank" : undefined}>
+            <Icon name={c.icon} size={24} />
+            <span class="ch__label">{c.label}</span>
+            <span class="ch__value">{c.value}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="grid cont__low">
+      <address class="addr">
+        <h3>Офіс</h3>
+        <p><a class="link" href={contacts.mapHref} rel="noopener" target="_blank">{contacts.address}</a></p>
+        <p>Тел.: <a class="link" href={contacts.phoneHref}>{contacts.phoneText}</a></p>
+        <ul class="addr__soc" aria-label="Соцмережі">
+          {socials.map((s) => <li><a class="link" href={s.href} rel="noopener" target="_blank">{s.name}</a></li>)}
+        </ul>
+      </address>
+      <div class="steps">
+        <h3>Що буде після вашого звернення</h3>
+        <ol class="steps__list">
+          {steps.map((s) => <li><span class="mark" aria-hidden="true"></span>{s}</li>)}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ch { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-2); }
+  .ch__item { display: grid; gap: .35rem; align-content: start; min-height: 136px; padding: var(--s-3) var(--s-2); text-decoration: none; background: var(--color-surface); border: var(--border) solid var(--color-text); border-radius: var(--radius); transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .ch__item:hover { background: var(--color-bg); }
+  .ch__item:active { transform: translateY(1px); }
+  .ch__item--primary { background: var(--color-accent); }
+  .ch__item--primary:hover { background: var(--color-accent-hover); }
+  .ch__label { font-size: var(--fs-14); }
+  .ch__value { font: 600 var(--fs-16)/1.25 var(--font-display); overflow-wrap: anywhere; }
+  .ch__item--primary .ch__value { font-size: var(--fs-20); }
+  .cont__low { margin-top: var(--s-6); row-gap: var(--s-5); }
+  .addr { grid-column: 1 / span 4; font-style: normal; display: grid; gap: var(--s-1); align-content: start; }
+  .addr h3, .steps h3 { margin-bottom: var(--s-1); }
+  .addr a { display: inline-flex; min-height: var(--tap); align-items: center; }
+  .addr__soc { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); }
+  .steps { grid-column: 6 / span 7; }
+  /* Seven steps as one chain on the boundary line. */
+  .steps__list { position: relative; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); padding-top: var(--s-1); }
+  .steps__list li { display: inline-flex; align-items: center; gap: .6rem; font-weight: 500; }
+  .steps__list .mark { width: 12px; height: 12px; }
+  @media (max-width: 1023px) {
+    .ch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ch li:first-child { grid-column: 1 / -1; }
+    .addr, .steps { grid-column: 1 / -1; }
+  }
+  @media (max-width: 479px) {
+    .ch { grid-template-columns: minmax(0, 1fr); }
+    .ch__item { min-height: 0; grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--s-2); padding: var(--s-2); }
+    .ch__item :global(svg) { grid-row: span 2; align-self: center; }
+    .steps__list { flex-direction: column; gap: var(--s-1); }
+    .steps__list::before { content: ""; position: absolute; left: 4px; top: 1.1rem; bottom: .6rem; width: 2px; background: var(--color-text); }
+    .steps__list li { position: relative; }
+  }
+</style>
